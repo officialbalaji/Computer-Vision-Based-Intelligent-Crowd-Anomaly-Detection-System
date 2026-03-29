@@ -1,0 +1,57 @@
+<!-- templates/scan.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Jarvis — Scan Video</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      body { background:#071028; color:#e6eef8; padding:28px; }
+      .card { background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.03); border-radius:10px; padding:18px; }
+      label { color:#9fb0c8; }
+      .small-muted { color:#9fb0c8; }
+      #resultBox { white-space:pre-wrap; color:#dff6e1; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Scan Video</h3>
+        <div>
+          <a href="{{ url_for('index') }}" class="btn btn-sm btn-ghost">Back to Dashboard</a>
+          <a href="{{ url_for('logout') }}" class="btn btn-sm btn-danger">Logout</a>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <form id="uploadForm" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Select video file to upload and scan</label>
+            <input type="file" name="video" id="videoFile" accept="video/*" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small-muted">Frame skip (process every Nth frame)</label>
+            <input type="number" name="frame_skip" id="frameSkip" class="form-control" value="5" min="1">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small-muted">Alert threshold (0.0 - 1.0)</label>
+            <input type="number" step="0.01" min="0" max="1" name="alert_threshold" id="alertThreshold" class="form-control" value="{{ '%.2f'|format(alert_threshold) }}">
+          </div>
+          <div class="d-flex gap-2">
+            <button id="btnUpload" class="btn btn-primary">Upload & Scan</button>
+            <button id="btnClear" type="button" class="btn btn-ghost">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card p-3">
+        <h6>Scan Result</h6>
+        <div id="progress" class="mb-2 small-muted">No scan yet.</div>
+        <div id="resultBox">—</div>
+      </div>
+    </div>
+
+    <script src="/static/js/scan.js"></script>
+  </body>
+</html>

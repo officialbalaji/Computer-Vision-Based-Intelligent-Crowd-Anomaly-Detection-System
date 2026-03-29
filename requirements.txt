@@ -1,0 +1,5 @@
+Flask==2.3.2
+tensorflow==2.12.0
+opencv-python-headless==4.7.0.72
+ Pillow==10.1.0
+gunicorn==20.1.0    # optional for production
